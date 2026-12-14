@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #e3262e;
+  --color-brand-600: #c81e26;
+  --color-ink: #16132f;
+  --color-muted: #6f7290;
+  --color-faint: #9a9cb4;
+  --color-line: #ecedf3;
+  --color-canvas: #f4f5f9;
+  --color-side: #2a2654;
+  --color-side-2: #231f48;
+  --color-ok: #12a150;
+  --color-warn: #f29d0b;
+  --color-violet: #7c3aed;
+  --color-teal: #0ea5b7;
+
+  /* surfaces (swapped in dark mode) */
+  --color-surface: #ffffff;
+  --color-subtle: #f6f7fa;
+  --color-track: #eef0f4;
+  --color-sunken: #ebecf2;
+  /* always-dark fill for dark buttons / active tabs */
+  --color-night: #16132f;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+  --color-ink: #ecebf8;
+  --color-muted: #a4a2c4;
+  --color-faint: #77759c;
+  --color-line: #2f2b55;
+  --color-canvas: #0f0d22;
+  --color-surface: #191634;
+  --color-subtle: #211d40;
+  --color-track: #2a2650;
+  --color-sunken: #141130;
+  --color-night: #2d2760;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* hide content that GSAP will reveal, only when JS + motion are available */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+/* scrollable without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(16deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(14deg); }
+  80% { transform: rotate(-4deg); }
+}
