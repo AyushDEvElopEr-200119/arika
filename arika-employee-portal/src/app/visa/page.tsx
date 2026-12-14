@@ -63,7 +63,7 @@ export default function VisaPage() {
         {/* passport */}
         <div
           data-reveal
-          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2a2654] via-[#2f2a5e] to-[#3b3470] p-6 text-white shadow-[0_24px_48px_-28px_rgba(42,38,84,0.9)]"
+          className="relative overflow-hidden rounded-2xl hero-green p-6 text-white shadow-[0_24px_48px_-28px_rgba(27,52,148,0.9)]"
         >
           <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-brand/20 blur-3xl" />
           <div className="relative flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.1em] text-white/80 uppercase">

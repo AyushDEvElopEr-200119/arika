@@ -28,7 +28,7 @@ export const nav: { section?: string; items: NavItem[] }[] = [
     section: "Control",
     items: [
       { href: "/control-tower", label: "Control Tower", icon: Activity, badge: 12, search: "Search queue items, bookings, owners…" },
-      { href: "/approvals", label: "Approvals Desk", icon: Layers, search: "Search approvals, refunds, credit requests…" },
+      { href: "/approvals", label: "Approvals Desk", icon: Layers, badge: 4, search: "Search approvals, refunds, credit requests…" },
     ],
   },
   {

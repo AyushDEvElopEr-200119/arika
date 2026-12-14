@@ -101,7 +101,7 @@ export function WorkQueues() {
           aria-pressed={breachedOnly}
           className={cn(
             "ml-auto inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors",
-            breachedOnly ? "bg-brand text-white" : "bg-brand/10 text-brand hover:bg-brand/15",
+            breachedOnly ? "bg-danger text-white" : "bg-danger/10 text-danger hover:bg-danger/15",
           )}
         >
           <TriangleAlert className="size-3.5" /> Breached only
@@ -137,9 +137,9 @@ export function WorkQueues() {
                 <td className={cn(td, "border-b border-line")}>
                   <Pill tone={priorityTone[r.priority]}>{r.priority}</Pill>
                 </td>
-                <td className={cn(td, "border-b border-line tabular", r.breached && "font-semibold text-brand")}>
+                <td className={cn(td, "border-b border-line tabular", r.breached && "font-semibold text-danger")}>
                   <span className="flex items-center gap-1.5">
-                    <Clock className={cn("size-4", r.breached ? "text-brand" : "text-faint")} />
+                    <Clock className={cn("size-4", r.breached ? "text-danger" : "text-faint")} />
                     {r.sla}
                   </span>
                 </td>

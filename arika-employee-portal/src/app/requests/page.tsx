@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleCheck, Clock, PenLine, X, type LucideIcon } from "lucide-react";
 import { Page } from "@/components/motion/Page";
-import { Button, Card, IconTile, PageHeader } from "@/components/ui";
-import type { Tone } from "@/lib/tones";
+import { Button, PageHeader } from "@/components/ui";
 import { RequestsDesk } from "./RequestsDesk";
 
 export const metadata: Metadata = { title: "My Requests" };
 
-const stats: { icon: LucideIcon; tone: Tone; label: string; value: string; sub: string }[] = [
-  { icon: Clock, tone: "amber", label: "Pending", value: "2", sub: "avg 5h to approve" },
-  { icon: CircleCheck, tone: "green", label: "Approved · FY", value: "14", sub: "₹6.2L total" },
-  { icon: X, tone: "red", label: "Rejected", value: "1", sub: "fare above cap" },
-  { icon: PenLine, tone: "slate", label: "Drafts", value: "1", sub: "not submitted" },
+const stats = [
+  { label: "Pending", value: "2", sub: "avg 5h to approve" },
+  { label: "Approved · FY", value: "14", sub: "₹6.2L total" },
+  { label: "Rejected", value: "1", sub: "fare above cap" },
+  { label: "Drafts", value: "1", sub: "not submitted" },
 ];
 
 export default function RequestsPage() {
@@ -28,18 +26,14 @@ export default function RequestsPage() {
           </Link>
         }
       />
-      <section className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        {stats.map((s) => (
-          <Card key={s.label} className="px-5 py-5">
-            <div className="flex items-center gap-3">
-              <IconTile icon={s.icon} tone={s.tone} />
-              <span className="text-[13.5px] text-muted">{s.label}</span>
-            </div>
-            <div className="mt-4 flex items-baseline gap-2.5">
-              <span data-num className="text-[28px] leading-none font-bold tabular">{s.value}</span>
-              <span className="text-[12px] text-muted">{s.sub}</span>
-            </div>
-          </Card>
+      
+      <section data-reveal className="hero-blue grid grid-cols-2 gap-y-5 rounded-[22px] px-8 py-6 shadow-[0_24px_48px_-28px_rgba(27,52,148,0.9)] xl:grid-cols-4">
+        {stats.map((s, i) => (
+          <div key={s.label} className={i > 0 ? "xl:border-l xl:border-white/20 xl:pl-7" : ""}>
+            <div className="text-[12px] font-medium tracking-[0.1em] text-white/80 uppercase">{s.label}</div>
+            <div data-num className="mt-3 text-[34px] leading-none font-semibold tabular">{s.value}</div>
+            <div className="mt-3 text-[13px] text-white/75">{s.sub}</div>
+          </div>
         ))}
       </section>
       <RequestsDesk />

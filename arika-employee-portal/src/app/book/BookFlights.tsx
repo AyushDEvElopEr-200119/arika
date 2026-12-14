@@ -226,7 +226,7 @@ export function BookFlights() {
           >
             <ShieldCheck className="size-4" />
             <span className="flex-1 text-left">In-policy only</span>
-            <span className={cn("relative h-5 w-9 rounded-full transition-colors", inPolicyOnly ? "bg-ok" : "bg-track")}>
+            <span className={cn("relative h-5 w-9 rounded-full transition-colors", inPolicyOnly ? "bg-brand" : "bg-track")}>
               <span className={cn("absolute top-0.5 size-4 rounded-full bg-[#fff] shadow transition-all", inPolicyOnly ? "left-[18px]" : "left-0.5")} />
             </span>
           </button>

@@ -204,7 +204,7 @@ export function ApprovalDesk() {
                         <Pill tone={q.flagTone}>{q.flag}</Pill>
                       )}
                     </div>
-                    <div className={cn("mt-2 flex items-center gap-1.5 text-[12px]", q.slaBreached ? "font-medium text-brand" : "text-muted")}>
+                    <div className={cn("mt-2 flex items-center gap-1.5 text-[12px]", q.slaBreached ? "font-medium text-danger" : "text-muted")}>
                       <Clock className="size-3.5" /> {q.slaBreached ? q.sla : `${q.sla} left`}
                     </div>
                   </button>
@@ -226,8 +226,8 @@ export function ApprovalDesk() {
                 {r.role} · {r.id}
               </div>
             </div>
-            <div className={cn("rounded-xl px-3.5 py-2 text-right leading-tight", r.slaBreached ? "bg-brand/10" : "bg-warn/12")}>
-              <div className={cn("text-[14px] font-semibold", r.slaBreached ? "text-brand" : "text-[#d98200]")}>
+            <div className={cn("rounded-xl px-3.5 py-2 text-right leading-tight", r.slaBreached ? "bg-danger/10" : "bg-warn/12")}>
+              <div className={cn("text-[14px] font-semibold", r.slaBreached ? "text-danger" : "text-[#d98200]")}>
                 {r.slaBreached ? "SLA breached" : `SLA · ${r.sla}`}
               </div>
               <div className="text-[11.5px] text-muted">Auto-escalates to L2</div>
@@ -260,7 +260,7 @@ export function ApprovalDesk() {
                 <ul className="mt-3 space-y-2.5">
                   {r.checks.map((c) => (
                     <li key={c.label} className="flex items-center gap-2 text-[13px]">
-                      {c.ok ? <CircleCheck className="size-4 text-ok" /> : <TriangleAlert className="size-4 text-brand" />}
+                      {c.ok ? <CircleCheck className="size-4 text-ok" /> : <TriangleAlert className="size-4 text-danger" />}
                       <span className="flex-1">{c.label}</span>
                       <b>{c.value}</b>
                     </li>
@@ -352,7 +352,7 @@ export function ApprovalDesk() {
           <div data-part className="mt-5 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-5">
             {d ? (
               <>
-                <span className={cn("mr-auto text-[14px] font-semibold", d === "approved" ? "text-ok" : d === "rejected" ? "text-brand" : "text-[#d98200]")}>
+                <span className={cn("mr-auto text-[14px] font-semibold", d === "approved" ? "text-ok" : d === "rejected" ? "text-danger" : "text-[#d98200]")}>
                   {d === "approved" ? "Exception approved · sent to travel desk" : d === "rejected" ? "Request rejected · traveller notified" : "Change requested from traveller"}
                 </span>
                 <Button

@@ -89,7 +89,7 @@ export function PolicyEditor() {
         }
       />
 
-      <section className="grid grid-cols-1 gap-5 xl:grid-cols-[190px_1fr_300px]">
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-[210px_1fr_280px]">
         <Card className="h-fit p-3">
           <div className="px-2 pb-2 pt-1 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">Rule groups</div>
           <ul className="space-y-0.5">
@@ -158,7 +158,7 @@ export function PolicyEditor() {
                     aria-checked={r.on}
                     aria-label={r.title}
                     onClick={() => toggle(i)}
-                    className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", r.on ? "bg-ok" : "bg-track")}
+                    className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", r.on ? "bg-brand" : "bg-track")}
                   >
                     <span className={cn("absolute top-0.5 size-5 rounded-full bg-[#fff] shadow transition-all", r.on ? "left-[22px]" : "left-0.5")} />
                   </button>
@@ -169,7 +169,7 @@ export function PolicyEditor() {
         </div>
 
         <div className="space-y-5">
-          <section data-reveal className="rounded-2xl bg-gradient-to-br from-side to-side-2 p-5 text-white">
+          <section data-reveal className="rounded-2xl hero-blue p-5 text-white">
             <h2 className="flex items-center gap-2.5 text-[17px] font-semibold">
               <Layers className="size-5" /> Approval routing
             </h2>

@@ -23,10 +23,10 @@ export default function CostCentresPage() {
         }
       />
       <section className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <KpiTile icon={Target} tone="red" label="Annual budget" value="₹7.2 Cr" sub="9 cost centres" />
-        <KpiTile icon={Wallet} tone="violet" label="Spent YTD" value="₹4.6 Cr" sub="64% used" />
-        <KpiTile icon={TrendingUp} tone="green" label="Year-end forecast" value="₹7.0 Cr" sub="97% of budget" subTone="text-ok" />
-        <KpiTile icon={TriangleAlert} tone="red" label="At risk" value="2" sub="> 90% used" subTone="text-brand" />
+        <KpiTile hero icon={Target} tone="navy" label="Annual budget" value="₹7.2 Cr" sub="9 cost centres" />
+        <KpiTile icon={Wallet} tone="violet" label="Spent YTD" value="₹4.6 Cr" sub="64% used" progress={64} />
+        <KpiTile icon={TrendingUp} tone="green" label="Year-end forecast" value="₹7.0 Cr" sub="● 97% of budget" subTone="text-[#b26b00]" />
+        <KpiTile icon={TriangleAlert} tone="red" label="At risk" value="2" sub="⚠ > 90% used" subTone="text-danger" />
       </section>
       <CostCentreGrid />
     </Page>

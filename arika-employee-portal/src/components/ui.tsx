@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUp, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fill, hex, soft, solid, type Tone } from "@/lib/tones";
+import { fill, hex, soft, solid, text, type Tone } from "@/lib/tones";
 
 /* ---------- layout ---------- */
 
@@ -10,7 +10,7 @@ export function Card({ className, children, ...rest }: React.HTMLAttributes<HTML
     <div
       data-reveal
       className={cn(
-        "rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_3px_rgba(22,19,47,0.04)]",
+        "rounded-[20px] border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(17,26,61,0.04),0_12px_32px_-24px_rgba(27,52,148,0.35)]",
         className,
       )}
       {...rest}
@@ -35,7 +35,7 @@ export function CardHeader({
 }) {
   return (
     <div className={cn("mb-4 flex items-center justify-between gap-3", className)}>
-      <h2 className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.01em]">
+      <h2 className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.01em] text-heading">
         {Icon && <Icon className={cn("size-5 shrink-0", iconClass)} strokeWidth={2} />}
         {title}
       </h2>
@@ -73,12 +73,12 @@ export function PageHeader({
     <div data-head className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-5 pt-6">
       <div className="min-w-[300px] flex-1">
         {crumbs && (
-          <div className="flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.08em] text-brand uppercase">
+          <div className="flex items-center gap-1.5 text-[12px] font-medium tracking-[0.1em] text-muted uppercase">
             {crumbs}
           </div>
         )}
         {eyebrow}
-        <h1 className="mt-1 text-[30px] leading-tight font-bold tracking-[-0.025em]">{title}</h1>
+        <h1 className="mt-1.5 text-[31px] leading-tight font-semibold tracking-[-0.02em] text-heading">{title}</h1>
         {subtitle && <p className="mt-1 text-[13.5px] text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
@@ -102,16 +102,16 @@ export function Button({
 }) {
   const styles = {
     primary:
-      "bg-brand text-white hover:bg-brand-600 shadow-[0_10px_24px_-10px_rgba(227,38,46,0.7)]",
-    dark: "bg-night text-white hover:bg-[#25204a]",
-    outline: "border border-line bg-surface text-ink hover:border-ink/25",
+      "bg-gradient-to-b from-[#2d4fd0] to-brand text-white hover:to-brand-600 shadow-[0_12px_24px_-12px_rgba(36,66,184,0.8)]",
+    dark: "bg-night text-white hover:bg-[#1a2a75]",
+    outline: "bg-brand/[0.08] text-brand hover:bg-brand/[0.14]",
     success: "bg-ok text-white hover:bg-[#0e8a44]",
-    danger: "border border-brand/70 bg-surface text-brand hover:bg-brand/5",
+    danger: "border border-danger/40 bg-surface text-danger hover:bg-danger/5",
   }[variant];
   return (
     <button
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-[14.5px] font-semibold whitespace-nowrap transition-all active:scale-[0.98]",
+        "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-medium whitespace-nowrap transition-all active:scale-[0.98]",
         styles,
         className,
       )}
@@ -140,8 +140,8 @@ export function Pill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] leading-none font-medium whitespace-nowrap",
-        soft[tone],
+        "inline-flex items-center gap-1.5 rounded-full text-[13px] leading-none whitespace-nowrap",
+        dot || Icon ? cn("py-1", text[tone]) : cn("px-2.5 py-1 font-medium", soft[tone]),
         className,
       )}
     >
@@ -258,7 +258,7 @@ export function Delta({ children, tone = "green" }: { children: React.ReactNode;
     <span
       className={cn(
         "inline-flex items-center gap-0.5 text-[12px] font-bold",
-        tone === "green" ? "text-ok" : tone === "red" ? "text-brand" : "text-[#d98200]",
+        tone === "green" ? "text-ok" : tone === "red" ? "text-danger" : "text-[#d98200]",
       )}
     >
       <ArrowUp className="size-3" strokeWidth={3} />
@@ -308,5 +308,5 @@ export function StatCard({
 /* ---------- table ---------- */
 
 export const th =
-  "px-2.5 py-3 text-left text-[11.5px] font-semibold tracking-[0.08em] text-muted uppercase whitespace-nowrap";
+  "px-2.5 py-3 text-left text-[11.5px] font-medium tracking-[0.1em] text-heading uppercase whitespace-nowrap";
 export const td = "px-2.5 py-3 text-[13.5px] whitespace-nowrap";

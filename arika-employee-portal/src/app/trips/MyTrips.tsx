@@ -186,7 +186,7 @@ export function MyTrips() {
 
           <section
             data-reveal
-            className="rounded-2xl bg-gradient-to-br from-side to-side-2 px-5 py-5 text-white"
+            className="rounded-2xl hero-blue px-5 py-5 text-white"
           >
             <h2 className="flex items-center gap-2 text-[16px] font-semibold">
               <Globe className="size-4.5" /> Your 2026 in travel

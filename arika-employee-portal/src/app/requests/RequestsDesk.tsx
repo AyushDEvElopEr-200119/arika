@@ -220,13 +220,13 @@ export function RequestsDesk() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 onClick={withdraw}
-                className="h-11 rounded-xl border border-line text-[14px] font-semibold transition-colors hover:border-brand/50 hover:text-brand"
+                className="h-11 rounded-full border border-danger/40 text-[14px] font-medium text-danger transition-colors hover:bg-danger/5"
               >
                 Withdraw
               </button>
               <button
                 onClick={nudge}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand text-[14px] font-semibold text-white transition-colors hover:bg-brand-600"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand/[0.08] text-[14px] font-medium text-brand transition-colors hover:bg-brand/[0.14]"
               >
                 <Bell className="size-4" /> Nudge approver
               </button>

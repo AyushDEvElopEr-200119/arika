@@ -54,7 +54,7 @@ export default function DashboardPage() {
       </div>
 
       <section className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <KpiTile icon={Wallet} tone="red" label="Travel spend · Dec" value="₹42.6L" sub="of ₹60L budget" progress={71} />
+        <KpiTile hero icon={Wallet} tone="navy" label="Travel spend · Dec" value="₹42.6L" sub="of ₹60L budget" progress={71} />
         <KpiTile icon={ShieldCheck} tone="green" label="Policy compliance" value="92.4%" sub="↑ 3.1 pts" subTone="text-ok font-semibold" progress={92} />
         <KpiTile icon={Layers} tone="amber" label="Pending approvals" value="4" sub="2 due today" subTone="text-[#d98200]" progress={33} />
         <KpiTile icon={CircleDot} tone="violet" label="Savings vs market" value="₹3.8L" sub="negotiated fares" progress={55} />
@@ -97,7 +97,7 @@ export default function DashboardPage() {
         </Card>
 
         <Card>
-          <CardHeader icon={TriangleAlert} iconClass="text-brand" title="Policy exceptions · Dec" />
+          <CardHeader icon={TriangleAlert} iconClass="text-danger" title="Policy exceptions · Dec" />
           <ul className="space-y-4">
             {exceptions.map((e) => (
               <li key={e.label} className="flex items-center gap-3 text-[13px]">
@@ -111,7 +111,7 @@ export default function DashboardPage() {
           </ul>
         </Card>
 
-        <section data-reveal className="rounded-2xl bg-gradient-to-br from-side to-side-2 p-5 text-white">
+        <section data-reveal className="rounded-2xl hero-blue p-5 text-white">
           <h2 className="flex items-center gap-2.5 text-[17px] font-semibold">
             <CreditCard className="size-5" /> Credit &amp; invoices
           </h2>
@@ -121,7 +121,7 @@ export default function DashboardPage() {
             <span className="text-[12.5px] text-white/65">of ₹50L limit</span>
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/15">
-            <div data-grow-x className="h-full w-[68%] rounded-full bg-gradient-to-r from-brand to-warn" />
+            <div data-grow-x className="h-full w-[68%] rounded-full bg-white" />
           </div>
           <ul className="mt-4 space-y-2">
             {invoices.map((i) => (

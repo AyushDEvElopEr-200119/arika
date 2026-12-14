@@ -83,7 +83,7 @@ export function HelpCentre() {
       {/* search hero */}
       <section
         data-head
-        className="relative mt-6 overflow-hidden rounded-[22px] bg-gradient-to-br from-side to-side-2 px-8 py-9 text-white"
+        className="relative mt-6 overflow-hidden rounded-[22px] hero-blue px-8 py-9 text-white"
       >
         <span className="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-brand/25 blur-3xl" />
         <div className="relative max-w-[620px]">

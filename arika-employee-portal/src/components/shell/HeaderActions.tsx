@@ -221,7 +221,7 @@ function ProfileMenu({ dark, toggle }: { dark: boolean; toggle: () => void }) {
         aria-haspopup="menu"
         className="flex items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-2 transition-colors hover:bg-surface"
       >
-        <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand to-[#b5141c] text-[13px] font-bold text-white">
+        <span className="grid size-10 place-items-center rounded-full bg-brand/10 text-[13px] font-semibold text-brand">
           PN
         </span>
         <span className="hidden text-left leading-tight md:block">
@@ -236,7 +236,7 @@ function ProfileMenu({ dark, toggle }: { dark: boolean; toggle: () => void }) {
       {open && (
         <div ref={panel} role="menu" className={cn(panelClass, "w-[260px] p-2")}>
           <div className="flex items-center gap-3 px-3 py-2.5">
-            <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand to-[#b5141c] text-[13px] font-bold text-white">
+            <span className="grid size-10 place-items-center rounded-full bg-brand/10 text-[13px] font-semibold text-brand">
               PN
             </span>
             <div className="leading-tight">

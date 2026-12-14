@@ -23,12 +23,12 @@ import { Button, Card, CardHeader, IconTile, LinkAction, Pill } from "@/componen
 import type { Tone } from "@/lib/tones";
 
 const services: { label: string; sub: string; icon: LucideIcon; tone: Tone; href: string }[] = [
-  { label: "Flights", sub: "Domestic & intl", icon: Plane, tone: "red", href: "/book" },
-  { label: "Hotels", sub: "Policy rates", icon: Building2, tone: "violet", href: "/book" },
-  { label: "Rail", sub: "IRCTC & Euro", icon: TrainFront, tone: "green", href: "/book" },
-  { label: "Cabs", sub: "Airport & local", icon: Car, tone: "amber", href: "/book" },
-  { label: "Visa", sub: "Docs & status", icon: FileText, tone: "teal", href: "/visa" },
-  { label: "Insurance", sub: "Travel cover", icon: Umbrella, tone: "red", href: "/visa" },
+  { label: "Flights", sub: "Domestic & intl", icon: Plane, tone: "navy", href: "/book" },
+  { label: "Hotels", sub: "Policy rates", icon: Building2, tone: "navy", href: "/book" },
+  { label: "Rail", sub: "IRCTC & Euro", icon: TrainFront, tone: "navy", href: "/book" },
+  { label: "Cabs", sub: "Airport & local", icon: Car, tone: "navy", href: "/book" },
+  { label: "Visa", sub: "Docs & status", icon: FileText, tone: "navy", href: "/visa" },
+  { label: "Insurance", sub: "Travel cover", icon: Umbrella, tone: "navy", href: "/visa" },
 ];
 
 const requests: { title: string; sub: string; status: string; tone: Tone; note: string }[] = [
@@ -80,7 +80,7 @@ export default function HomePage() {
       {/* next trip */}
       <section
         data-reveal
-        className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#2a2654] via-[#2f2a5e] to-[#3b3470] px-6 py-6 text-white shadow-[0_24px_48px_-28px_rgba(42,38,84,0.9)]"
+        className="relative overflow-hidden rounded-[22px] hero-blue px-6 py-6 text-white shadow-[0_24px_48px_-28px_rgba(27,52,148,0.9)]"
       >
         <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-brand/20 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-3">
@@ -201,19 +201,22 @@ export default function HomePage() {
           </ul>
         </Card>
 
-        <Card>
-          <CardHeader icon={ReceiptText} title="Expenses" action={<LinkAction href="/expenses">Submit</LinkAction>} />
-          <div className="rounded-xl bg-gradient-to-br from-brand/[0.08] to-warn/[0.12] px-4 py-3.5">
-            <div className="text-[11px] font-bold tracking-[0.1em] text-brand uppercase">To submit</div>
+        <Card className="hero-green border-transparent">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="flex items-center gap-2.5 text-[17px] font-semibold"><ReceiptText className="size-5" /> Expenses</h2>
+            <Link href="/expenses" className="rounded-full bg-white px-4 py-1.5 text-[13px] font-medium text-heading hover:bg-white/90">Submit</Link>
+          </div>
+          <div className="border-b border-white/20 pb-4">
+            <div className="text-[11px] font-medium tracking-[0.1em] text-white/75 uppercase">To submit</div>
             <div data-num className="mt-1 text-[28px] leading-none font-bold tracking-[-0.02em] tabular">
               ₹12,480
             </div>
-            <div className="mt-1.5 text-[12px] text-muted">4 receipts from Delhi trip · due 20 Dec</div>
+            <div className="mt-1.5 text-[12px] text-white/75">4 receipts from Delhi trip · due 20 Dec</div>
           </div>
           <ul className="mt-3 space-y-3">
             {expenses.map((e) => (
               <li key={e.label} className="flex items-center gap-2.5 text-[13px]">
-                <e.icon className="size-4 text-faint" />
+                <e.icon className="size-4 text-white/60" />
                 <span className="flex-1">{e.label}</span>
                 <span className="font-semibold tabular">{e.amount}</span>
               </li>

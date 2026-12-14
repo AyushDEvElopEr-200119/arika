@@ -253,7 +253,7 @@ export default function AmendmentPage() {
         <div className="flex flex-col gap-5">
           <div
             data-reveal
-            className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2a2654] to-[#3b3470] p-5 text-white shadow-[0_24px_48px_-28px_rgba(42,38,84,0.9)]"
+            className="relative overflow-hidden rounded-2xl hero-blue p-5 text-white shadow-[0_24px_48px_-28px_rgba(27,52,148,0.9)]"
           >
             <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand/25 blur-3xl" />
             <div className="relative flex items-start gap-3">

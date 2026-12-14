@@ -102,7 +102,7 @@ export function InvoiceLedger() {
                     <td className={cn(td, "text-right tabular")}>{i.bookings}</td>
                     <td className={cn(td, "text-right tabular")}>{i.gst}</td>
                     <td className={cn(td, "text-right font-semibold tabular")}>{i.amount}</td>
-                    <td className={cn(td, i.status === "Overdue" && !settled && "text-brand")}>{i.due}</td>
+                    <td className={cn(td, i.status === "Overdue" && !settled && "text-danger")}>{i.due}</td>
                     <td className={cn(td, "text-right")}>
                       <Pill tone={settled ? "green" : tone[i.status]}>
                         {settled ? "Paid" : i.status}
@@ -154,7 +154,7 @@ export function InvoiceLedger() {
       </Card>
 
       <div className="space-y-5">
-        <section data-reveal className="rounded-2xl bg-gradient-to-br from-side to-side-2 p-5 text-white">
+        <section data-reveal className="rounded-2xl hero-blue p-5 text-white">
           <h2 className="flex items-center gap-2.5 text-[17px] font-semibold">
             <CreditCard className="size-5" /> Credit line
           </h2>
@@ -165,7 +165,7 @@ export function InvoiceLedger() {
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15">
             <div
               data-grow-x
-              className="h-full rounded-full bg-gradient-to-r from-brand to-warn transition-[width] duration-700"
+              className="h-full rounded-full bg-white transition-[width] duration-700"
               style={{ width: `${paid ? 68 - total * 2 : 68}%` }}
             />
           </div>

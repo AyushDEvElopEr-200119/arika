@@ -108,7 +108,7 @@ export default function OverviewPage() {
       {/* hero metrics band */}
       <section
         data-reveal
-        className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#2a2654] via-[#2f2a5e] to-[#3b3470] px-6 py-6 text-white shadow-[0_24px_48px_-28px_rgba(42,38,84,0.9)]"
+        className="relative overflow-hidden rounded-[22px] hero-blue px-6 py-6 text-white shadow-[0_24px_48px_-28px_rgba(27,52,148,0.9)]"
       >
         <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-brand/20 blur-3xl" />
         <div className="relative grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">

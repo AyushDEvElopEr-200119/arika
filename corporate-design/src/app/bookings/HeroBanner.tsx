@@ -50,7 +50,7 @@ export function HeroBanner() {
     <div
       ref={root}
       data-reveal
-      className="relative grid min-h-[260px] overflow-hidden rounded-[22px] bg-gradient-to-br from-[#2a2654] via-[#231f48] to-[#16132f] text-white md:grid-cols-[1.15fr_1fr]"
+      className="relative grid min-h-[260px] overflow-hidden rounded-[22px] hero-blue text-white md:grid-cols-[1.15fr_1fr]"
     >
       {/* soft glow + dotted grid */}
       <span className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-[#e3262e]/25 blur-3xl" />

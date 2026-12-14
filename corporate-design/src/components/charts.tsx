@@ -1,12 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fill, soft, type Tone } from "@/lib/tones";
+import { fill, type Tone } from "@/lib/tones";
 import { Card } from "@/components/ui";
 
 /* ---------- KPI tile: icon + label, big value, optional progress ---------- */
 
 export function KpiTile({
-  icon: Icon,
   tone,
   label,
   value,
@@ -14,8 +13,9 @@ export function KpiTile({
   subTone,
   progress,
   progressTone,
+  hero,
 }: {
-  icon: LucideIcon;
+  icon?: LucideIcon;
   tone: Tone;
   label: string;
   value: string;
@@ -23,30 +23,42 @@ export function KpiTile({
   subTone?: string;
   progress?: number;
   progressTone?: Tone;
+  /** blue filled tile, used for the first KPI in a row */
+  hero?: boolean;
 }) {
   return (
-    <Card className="px-5 py-5 transition-shadow hover:shadow-[0_12px_32px_-18px_rgba(22,19,47,0.3)]">
-      <div className="flex items-center gap-3">
-        <span className={cn("grid size-9 place-items-center rounded-xl", soft[tone])}>
-          <Icon className="size-[18px]" />
-        </span>
-        <span className="text-[13.5px] text-muted">{label}</span>
-      </div>
-      <div className="mt-4 flex items-baseline gap-2.5">
-        <span data-num className="text-[28px] leading-none font-bold tracking-[-0.02em] tabular">
-          {value}
-        </span>
-        {sub && <span className={cn("text-[12px]", subTone ?? "text-muted")}>{sub}</span>}
-      </div>
-      {progress != null && (
-        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-track">
-          <div
-            data-grow-x
-            className={cn("h-full rounded-full", fill[progressTone ?? tone])}
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+    <Card
+      className={cn(
+        'px-6 py-5 transition-shadow hover:shadow-[0_16px_32px_-18px_rgba(27,52,148,0.35)]',
+        hero ? 'hero-blue border-transparent' : 'glass',
       )}
+    >
+      <div className={cn('text-[12px] font-medium tracking-[0.1em] uppercase', hero ? 'text-white/80' : 'text-heading')}>
+        {label}
+      </div>
+      <div
+        data-num
+        className={cn(
+          'mt-3 text-[30px] leading-none font-semibold tracking-[-0.02em] tabular',
+          hero ? 'text-white' : tone === 'red' ? 'text-danger' : 'text-heading',
+        )}
+      >
+        {value}
+      </div>
+      <div className='mt-3.5 flex items-center gap-3'>
+        {progress != null && (
+          <div className={cn('h-1.5 w-16 overflow-hidden rounded-full', hero ? 'bg-white/25' : 'bg-track')}>
+            <div
+              data-grow-x
+              className={cn('h-full rounded-full', hero ? 'bg-white' : fill[progressTone ?? 'navy'])}
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        )}
+        {sub && (
+          <span className={cn('text-[13px]', hero ? 'text-white/80' : (subTone ?? 'text-muted'))}>{sub}</span>
+        )}
+      </div>
     </Card>
   );
 }

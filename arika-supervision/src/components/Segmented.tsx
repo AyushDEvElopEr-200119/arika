@@ -42,12 +42,12 @@ export function Segmented({
     <div
       ref={wrap}
       role="tablist"
-      className={cn("relative inline-flex rounded-xl border border-line bg-surface p-1", className)}
+      className={cn("relative inline-flex rounded-full bg-track p-1", className)}
     >
       <span
         ref={pill}
         aria-hidden
-        className="absolute bottom-1 left-0 top-1 rounded-lg bg-night shadow-[0_6px_16px_-8px_rgba(22,19,47,0.8)]"
+        className="absolute bottom-1 left-0 top-1 rounded-full bg-surface shadow-[0_2px_8px_-2px_rgba(17,26,61,0.18)]"
       />
       {items.map((it, i) => {
         const on = i === active;
@@ -61,16 +61,19 @@ export function Segmented({
               onChange?.(i);
             }}
             className={cn(
-              "relative z-10 flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-300",
-              on ? "text-white" : "text-muted hover:text-ink",
+              "relative z-10 flex items-center gap-2 rounded-full px-4 py-1.5 text-[13.5px] whitespace-nowrap transition-colors duration-300",
+              on ? "font-medium text-ink" : "text-muted hover:text-ink",
             )}
           >
-            {it.label}
+            <span className="relative">
+              {it.label}
+              {on && <span className="absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-alert" />}
+            </span>
             {it.count != null && (
               <span
                 className={cn(
-                  "rounded-md px-1.5 text-[11px] leading-[18px] font-semibold transition-colors duration-300",
-                  on ? "bg-brand text-white" : "bg-track text-muted",
+                  "text-[12px] font-medium tabular transition-colors duration-300",
+                  on ? "text-alert" : "text-muted",
                 )}
               >
                 {it.count}

@@ -34,7 +34,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: () => void; la
       aria-checked={on}
       aria-label={label}
       onClick={onChange}
-      className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", on ? "bg-ok" : "bg-track")}
+      className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", on ? "bg-brand" : "bg-track")}
     >
       <span className={cn("absolute top-0.5 size-5 rounded-full bg-[#fff] shadow transition-all", on ? "left-[22px]" : "left-0.5")} />
     </button>

@@ -44,7 +44,7 @@ const centres: CC[] = [
 ];
 
 const healthTone: Record<Health, Tone> = { Watch: "amber", Healthy: "green", "At risk": "red" };
-const barColor: Record<Health, string> = { Watch: "bg-warn", Healthy: "bg-ok", "At risk": "bg-brand" };
+const barColor: Record<Health, string> = { Watch: "bg-warn", Healthy: "bg-ok", "At risk": "bg-danger" };
 const breakdownColor = ["bg-brand", "bg-warn", "bg-violet", "bg-teal"];
 
 export function CostCentreGrid() {

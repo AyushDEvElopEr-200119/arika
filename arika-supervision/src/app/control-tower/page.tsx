@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Activity, ChartColumn, Clock, Layers, TriangleAlert, Wallet } from "lucide-react";
+import { ChartColumn, TriangleAlert, Wallet } from "lucide-react";
 import { Page } from "@/components/motion/Page";
-import { Bar, Button, Card, CardHeader, LinkAction, PageHeader, StatCard } from "@/components/ui";
+import { Bar, Button, Card, CardHeader, LinkAction, PageHeader } from "@/components/ui";
 import { Segmented } from "@/components/Segmented";
 import { WorkQueues } from "./WorkQueues";
 import type { Tone } from "@/lib/tones";
@@ -38,14 +38,26 @@ export default function ControlTowerPage() {
         }
       />
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard icon={Activity} tone="navy" value="186" delta="8%" label="Open queue items" sparkTone="red" />
-        <StatCard icon={TriangleAlert} tone="red" value="12" delta="3" label="SLA breaches" sparkTone="red" points={[5, 8, 4, 6, 9, 7, 11, 8, 12, 10, 13]} />
-        <StatCard icon={Layers} tone="amber" value="34" delta="5%" label="Pending approvals" sparkTone="amber" points={[4, 6, 9, 7, 5, 8, 10, 9, 12, 11, 14]} />
-        <StatCard icon={Clock} tone="green" value="3.4h" delta="12%" label="Avg. resolution time" sparkTone="green" points={[3, 5, 8, 6, 4, 7, 9, 11, 9, 12, 14]} />
+      <section data-reveal className="hero-blue grid grid-cols-2 gap-y-5 rounded-[22px] px-8 py-6 shadow-[0_24px_48px_-28px_rgba(27,52,148,0.9)] xl:grid-cols-4">
+        {[
+          { label: "Open queue items", value: "186", chip: "8%" },
+          { label: "SLA breaches", value: "12", chip: "3", alert: true },
+          { label: "Pending approvals", value: "34", chip: "5%" },
+          { label: "Avg. resolution time", value: "3.4h", chip: "12%" },
+        ].map((k, i) => (
+          <div key={k.label} className={i > 0 ? "xl:border-l xl:border-white/20 xl:pl-7" : ""}>
+            <div className="text-[12px] font-medium tracking-[0.1em] text-white/80 uppercase">{k.label}</div>
+            <div className="mt-2.5 flex items-center gap-3">
+              <span data-num className={k.alert ? "text-[30px] leading-none font-semibold tabular text-[#ff9b9b]" : "text-[30px] leading-none font-semibold tabular"}>
+                {k.value}
+              </span>
+              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11.5px] font-medium">{k.chip}</span>
+            </div>
+          </div>
+        ))}
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_300px]">
         <WorkQueues />
 
         <div className="flex flex-col gap-5">

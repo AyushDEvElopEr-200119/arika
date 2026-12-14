@@ -129,7 +129,7 @@ export function TravellerDirectory() {
 
       <div className="space-y-5 xl:sticky xl:top-[84px] xl:self-start">
         <div ref={card} data-reveal className="overflow-hidden rounded-2xl border border-line bg-surface">
-          <div className="bg-gradient-to-br from-side to-side-2 px-5 pb-5 pt-6 text-center text-white">
+          <div className="hero-blue px-5 pb-5 pt-6 text-center text-white">
             <Avatar initials={p.initials} tone={p.tone} className="mx-auto size-14 text-[16px]" />
             <div data-prof className="mt-3 text-[19px] font-bold">{p.name}</div>
             <div data-prof className="text-[12.5px] text-white/65">{p.role}</div>
@@ -144,7 +144,7 @@ export function TravellerDirectory() {
             ].map(([k, v]) => (
               <div key={k} data-prof className="flex justify-between">
                 <dt className="text-muted">{k}</dt>
-                <dd className={cn("font-semibold", (v === "Missing" || v === "Not added") && "text-brand")}>{v}</dd>
+                <dd className={cn("font-semibold", (v === "Missing" || v === "Not added") && "text-danger")}>{v}</dd>
               </div>
             ))}
           </dl>

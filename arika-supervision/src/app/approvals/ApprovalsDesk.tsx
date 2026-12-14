@@ -229,11 +229,11 @@ export function ApprovalsDesk() {
           </div>
 
           <div data-detail className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {req.stats.map((s) => (
-              <div key={s.label} className="rounded-xl bg-subtle px-3.5 py-3">
-                <div className="text-[12px] text-muted">{s.label}</div>
-                <div className="mt-1 text-[19px] font-bold tracking-[-0.015em] tabular">{s.value}</div>
-                <div className="text-[11.5px] text-faint">{s.note}</div>
+            {req.stats.map((s, i) => (
+              <div key={s.label} className={i === 1 ? "hero-blue rounded-2xl px-4 py-3.5" : "glass rounded-2xl border border-line px-4 py-3.5"}>
+                <div className={i === 1 ? "text-[11.5px] font-medium tracking-[0.1em] text-white/80 uppercase" : "text-[11.5px] font-medium tracking-[0.1em] text-heading uppercase"}>{s.label}</div>
+                <div className={i === 1 ? "mt-1.5 text-[22px] font-semibold tracking-[-0.015em] tabular" : "mt-1.5 text-[22px] font-semibold tracking-[-0.015em] text-heading tabular"}>{s.value}</div>
+                <div className={i === 1 ? "text-[11.5px] text-white/75" : "text-[11.5px] text-muted"}>{s.note}</div>
               </div>
             ))}
           </div>
@@ -336,7 +336,7 @@ export function ApprovalsDesk() {
                     {req.conditional}
                   </Button>
                 )}
-                <Button variant="success" icon={Check} onClick={() => decide("approved")}>
+                <Button arrow onClick={() => decide("approved")}>
                   Approve
                 </Button>
               </>

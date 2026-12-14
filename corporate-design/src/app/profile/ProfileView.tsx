@@ -126,7 +126,7 @@ export function ProfileView() {
         {/* identity card */}
         <div className="space-y-5">
           <div data-reveal className="overflow-hidden rounded-2xl border border-line bg-surface">
-            <div className="relative h-24 bg-gradient-to-br from-side to-side-2">
+            <div className="relative h-24 hero-blue">
               <span className="absolute -right-10 -top-10 size-40 rounded-full bg-brand/30 blur-2xl" />
             </div>
             <div className="-mt-10 px-5 pb-5 text-center">

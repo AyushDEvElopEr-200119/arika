@@ -45,7 +45,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
       <Sidebar active={active} open={open} onClose={() => setOpen(false)} />
-      <div className="lg:pl-[248px]">
+      <div className="lg:pl-[240px]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
           <header className="flex items-center gap-3 pt-3.5">
             <button
