@@ -89,10 +89,10 @@ export function PolicyEditor() {
         }
       />
 
-      <section className="grid grid-cols-1 gap-5 xl:grid-cols-[210px_1fr_280px]">
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-[200px_1fr] wide:grid-cols-[200px_1fr_270px]">
         <Card className="h-fit p-3">
           <div className="px-2 pb-2 pt-1 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">Rule groups</div>
-          <ul className="space-y-0.5">
+          <ul className="grid grid-cols-2 gap-0.5 sm:grid-cols-4 xl:block xl:space-y-0.5">
             {groups.map((g, i) => (
               <li key={g.label}>
                 <button
@@ -168,7 +168,7 @@ export function PolicyEditor() {
           </Card>
         </div>
 
-        <div className="space-y-5">
+        <div className="space-y-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0 xl:col-span-2 wide:col-span-1 wide:block wide:space-y-5">
           <section data-reveal className="rounded-2xl hero-blue p-5 text-white">
             <h2 className="flex items-center gap-2.5 text-[17px] font-semibold">
               <Layers className="size-5" /> Approval routing

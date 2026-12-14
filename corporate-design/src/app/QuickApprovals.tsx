@@ -48,11 +48,11 @@ export function QuickApprovals() {
                 </div>
                 <span className="text-[15px] font-bold tabular">{it.amount}</span>
               </div>
-              <div className="mt-2.5 flex items-center gap-2">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <Pill tone={it.flagTone}>{it.flag}</Pill>
                 {d ? (
                   <span className="ml-auto flex items-center gap-2 text-[12.5px] font-semibold">
-                    <span className={d === "approved" ? "text-ok" : "text-brand"}>
+                    <span className={d === "approved" ? "text-ok" : "text-danger"}>
                       {d === "approved" ? <Check className="mr-1 inline size-3.5" /> : <X className="mr-1 inline size-3.5" />}
                       {d === "approved" ? "Approved" : "Rejected"}
                     </span>

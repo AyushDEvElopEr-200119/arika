@@ -50,7 +50,7 @@ export function HeroBanner() {
     <div
       ref={root}
       data-reveal
-      className="relative grid min-h-[260px] overflow-hidden rounded-[22px] hero-blue text-white md:grid-cols-[1.15fr_1fr]"
+      className="relative grid min-h-[260px] overflow-hidden rounded-[22px] hero-blue text-white md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
     >
       {/* soft glow + dotted grid */}
       <span className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-[#e3262e]/25 blur-3xl" />
@@ -65,9 +65,9 @@ export function HeroBanner() {
           <Plane className="size-3.5 text-[#ff6b6b]" /> Corporate travel
         </span>
         <h1 className="mt-3 text-[clamp(26px,2.3vw,34px)] leading-[1.12] font-bold tracking-[-0.03em]">
-          <span className="whitespace-nowrap">Plan. Book. Travel.</span>
+          <span>Plan. Book. Travel.</span>
           <br />
-          <span className="whitespace-nowrap text-[#ff5a5f]">Smarter with Arika.</span>
+          <span className="text-[#ff5a5f]">Smarter with Arika.</span>
         </h1>
         <p className="mt-3 max-w-[340px] text-[14px] leading-relaxed text-white/70">
           Your corporate travel &amp; business operations platform — CSBT + CBOS in one place.
@@ -104,13 +104,13 @@ export function HeroBanner() {
                   {d.initials}
                 </span>
                 <div className="min-w-0 flex-1 leading-tight">
-                  <div className="truncate text-[12.5px] font-semibold">{d.name}</div>
-                  <div className="truncate text-[11px] text-white/55">{d.route}</div>
+                  <div className="text-[12.5px] font-semibold">{d.name}</div>
+                  <div className="text-[11px] text-white/55">{d.route}</div>
                 </div>
                 <span className="text-[12px] font-semibold tabular text-white/80">{d.time}</span>
                 <span
                   {...(d.status === "Boarding" ? { "data-boarding": true } : {})}
-                  className={cn("w-[78px] rounded-md py-0.5 text-center text-[10.5px] font-semibold", statusClass[d.status])}
+                  className={cn("shrink-0 rounded-md px-2 py-0.5 text-center text-[10.5px] font-semibold whitespace-nowrap", statusClass[d.status])}
                 >
                   {d.status}
                 </span>

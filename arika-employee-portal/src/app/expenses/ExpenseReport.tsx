@@ -30,11 +30,11 @@ export function ExpenseReport() {
       </div>
 
       <div className="mt-4 overflow-x-auto rounded-xl border border-line">
-        <table className="w-full min-w-[620px]">
+        <table className="w-full min-w-[520px]">
           <thead className="bg-subtle">
             <tr>
               <th className={cn(th, "pl-4")}>Expense</th>
-              <th className={th}>Category</th>
+              <th className={cn(th, "hidden lg:table-cell")}>Category</th>
               <th className={th}>Receipt</th>
               <th className={th}>Policy</th>
               <th className={cn(th, "pr-4 text-right")}>Amount</th>
@@ -44,7 +44,7 @@ export function ExpenseReport() {
             {lines.map((l) => (
               <tr key={l.name} className="border-t border-line">
                 <td className={cn(td, "pl-4 font-semibold")}>{l.name}</td>
-                <td className={td}>{l.cat}</td>
+                <td className={cn(td, "hidden lg:table-cell")}>{l.cat}</td>
                 <td className={cn(td, l.receipt === "Missing" ? "text-[#d98200]" : "text-muted")}>{l.receipt}</td>
                 <td className={td}>
                   <Pill tone={l.policy.tone}>{l.policy.label}</Pill>

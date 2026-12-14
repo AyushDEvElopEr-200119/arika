@@ -148,7 +148,7 @@ export function Sidebar({
             </span>
             <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate text-[13.5px] font-medium">{portal.name}</div>
-              <div className="truncate text-[11.5px] text-white/65">{portal.role}</div>
+              <div className="text-[11.5px] leading-snug text-white/65">{portal.role}</div>
             </div>
             <button
               aria-label="Account menu"

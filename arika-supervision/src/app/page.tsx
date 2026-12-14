@@ -127,7 +127,7 @@ export default function OverviewPage() {
       </section>
 
       {/* department cards */}
-      <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 wide:grid-cols-5">
         {departments.map((d) => (
           <Link key={d.title} href={d.href} className="group">
             <Card className="h-full p-4 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_36px_-20px_rgba(22,19,47,0.35)]">
@@ -139,16 +139,16 @@ export default function OverviewPage() {
                 {d.value}
               </div>
               <div className="mt-1 text-[12px] text-muted">{d.sub}</div>
-              <div className="mt-3 flex items-center justify-between gap-2">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <Pill tone={d.statusTone}>{d.status}</Pill>
-                <span className="truncate text-[11px] text-faint">{d.note}</span>
+                <span className="text-[11px] text-faint">{d.note}</span>
               </div>
             </Card>
           </Link>
         ))}
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_380px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_360px]">
         <div className="flex min-w-0 flex-col gap-5">
           <Card>
             <CardHeader
@@ -165,18 +165,18 @@ export default function OverviewPage() {
                 </div>
               }
             />
-            <div className="flex h-[170px] items-end justify-between gap-2 px-1 pt-4">
+            <div className="flex h-[170px] items-end justify-between gap-1 px-1 pt-4 sm:gap-2">
               {weekly.map((b) => (
                 <div key={b.w} className="group flex flex-1 flex-col items-center gap-2">
-                  <div className="relative flex h-[140px] items-end gap-1.5">
+                  <div className="relative flex h-[140px] items-end gap-0.5 sm:gap-1.5">
                     <span
                       data-grow-y
-                      className={`w-3.5 rounded-t-[5px] ${b.actual >= b.target ? "bg-[#d42a31]" : "bg-[#ef5961]"}`}
+                      className={`w-2 rounded-t-[5px] sm:w-3.5 ${b.actual >= b.target ? "bg-brand" : "bg-[#6f8bf0]"}`}
                       style={{ height: b.actual }}
                     />
                     <span
                       data-grow-y
-                      className="w-3.5 rounded-t-[5px] bg-track"
+                      className="w-2 rounded-t-[5px] bg-track sm:w-3.5"
                       style={{ height: b.target }}
                     />
                   </div>
@@ -202,7 +202,7 @@ export default function OverviewPage() {
                   <Avatar initials={c.initials} tone={c.tone} />
                   <div className="min-w-0 flex-1">
                     <div className="text-[14px] font-semibold">{c.name}</div>
-                    <div className="truncate text-[12px] text-muted">{c.signal}</div>
+                    <div className="text-[12px] leading-snug text-muted">{c.signal}</div>
                   </div>
                   <span className="text-[14px] font-semibold tabular">{c.exposure}</span>
                   <button className="transition-transform hover:scale-[1.03]">

@@ -58,7 +58,7 @@ const activity: { icon: LucideIcon; tone: Tone; text: string; time: string }[] =
 export default function BookingsPage() {
   return (
     <Page>
-      <section className="grid grid-cols-1 gap-5 pt-6 xl:grid-cols-[1.75fr_1fr]">
+      <section className="grid grid-cols-1 gap-5 pt-6 wide:grid-cols-[1.75fr_1fr]">
         <HeroBanner />
 
         <Card>
@@ -94,15 +94,15 @@ export default function BookingsPage() {
               <li key={t.title} className="flex items-center gap-3.5">
                 <CityArt city={t.city} className="h-[62px] w-[84px] shrink-0 rounded-xl" />
                 <div className="min-w-0 flex-1 leading-tight">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[14.5px] font-semibold">{t.title}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span className="text-[14.5px] font-semibold">{t.title}</span>
                     <Pill tone={t.tone}>{t.status}</Pill>
                   </div>
                   <div className="mt-1 flex items-center gap-1.5 text-[12px] text-muted">
-                    <CalendarDays className="size-3.5 shrink-0" /> <span className="truncate">{t.dates}</span>
+                    <CalendarDays className="size-3.5 shrink-0" /> <span>{t.dates}</span>
                   </div>
                   <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted">
-                    <Users className="size-3.5 shrink-0" /> <span className="truncate">{t.who}</span>
+                    <Users className="size-3.5 shrink-0" /> <span>{t.who}</span>
                   </div>
                 </div>
                 <button aria-label="More" className="rounded-md p-1 text-faint hover:bg-subtle hover:text-ink">

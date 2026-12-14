@@ -71,7 +71,7 @@ export function PageHeader({
 }) {
   return (
     <div data-head className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-5 pt-6">
-      <div className="min-w-[300px] flex-1">
+      <div className="min-w-0 flex-1 basis-[300px]">
         {crumbs && (
           <div className="flex items-center gap-1.5 text-[12px] font-medium tracking-[0.1em] text-muted uppercase">
             {crumbs}
@@ -81,7 +81,7 @@ export function PageHeader({
         <h1 className="mt-1.5 text-[31px] leading-tight font-semibold tracking-[-0.02em] text-heading">{title}</h1>
         {subtitle && <p className="mt-1 text-[13.5px] text-muted">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
+      {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">{actions}</div>}
     </div>
   );
 }

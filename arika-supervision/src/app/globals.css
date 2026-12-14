@@ -26,6 +26,7 @@
   /* always-dark fill for dark buttons / active tabs */
   --color-night: #12205e;
 
+  --breakpoint-wide: 87.5rem;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 

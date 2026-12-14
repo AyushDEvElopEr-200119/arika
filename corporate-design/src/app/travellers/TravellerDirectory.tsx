@@ -66,7 +66,7 @@ export function TravellerDirectory() {
   };
 
   return (
-    <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_330px]">
+    <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_300px]">
       <Card className="min-w-0 p-4">
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <Segmented value={tab} onChange={setTab} items={tabs.map((t) => ({ label: t.label, count: t.count }))} />
@@ -75,13 +75,13 @@ export function TravellerDirectory() {
           </button>
         </div>
         <div className="overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[720px]">
+          <table className="w-full min-w-[620px]">
             <thead className="bg-subtle">
               <tr>
                 <th className={cn(th, "pl-4")}>Traveller</th>
                 <th className={th}>Grade</th>
                 <th className={th}>Department</th>
-                <th className={th}>Approver</th>
+                <th className={cn(th, "hidden xl:table-cell")}>Approver</th>
                 <th className={th}>Profile</th>
                 <th className={cn(th, "pr-4 text-right")}>Status</th>
               </tr>
@@ -104,7 +104,7 @@ export function TravellerDirectory() {
                   </td>
                   <td className={td}>{x.grade}</td>
                   <td className={td}>{x.dept}</td>
-                  <td className={td}>{x.approver}</td>
+                  <td className={cn(td, "hidden xl:table-cell")}>{x.approver}</td>
                   <td className={td}>
                     <div className="flex items-center gap-2.5">
                       <span className="h-1.5 w-20 overflow-hidden rounded-full bg-track">

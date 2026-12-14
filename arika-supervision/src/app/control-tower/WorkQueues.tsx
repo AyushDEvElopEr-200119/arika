@@ -109,11 +109,11 @@ export function WorkQueues() {
       </div>
 
       <div className="overflow-x-auto" data-lenis-prevent-wheel>
-        <table className="w-full min-w-[660px] border-separate border-spacing-0">
+        <table className="w-full min-w-[560px] border-separate border-spacing-0">
           <thead>
             <tr className="bg-subtle">
               <th className={cn(th, "rounded-l-xl")}>Item</th>
-              <th className={th}>Account</th>
+              <th className={cn(th, "hidden xl:table-cell")}>Account</th>
               <th className={th}>Owner</th>
               <th className={th}>Priority</th>
               <th className={th}>SLA</th>
@@ -127,7 +127,7 @@ export function WorkQueues() {
                   <div className="font-semibold">{r.id}</div>
                   <div className="text-[11.5px] text-muted">{r.kind}</div>
                 </td>
-                <td className={cn(td, "border-b border-line whitespace-normal")}>{r.account}</td>
+                <td className={cn(td, "border-b border-line whitespace-normal hidden xl:table-cell")}>{r.account}</td>
                 <td className={cn(td, "border-b border-line")}>
                   <span className="flex items-center gap-2">
                     <Avatar initials={r.initials} tone={r.ownerTone} className="size-6 text-[9.5px]" />

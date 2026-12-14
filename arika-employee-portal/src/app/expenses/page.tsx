@@ -41,7 +41,7 @@ export default function ExpensesPage() {
               <IconTile icon={s.icon} tone={s.tone} />
               <span className="text-[13.5px] text-muted">{s.label}</span>
             </div>
-            <div className="mt-4 flex items-baseline gap-2.5">
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <span data-num className="text-[26px] leading-none font-bold tabular">{s.value}</span>
               <span className="text-[12px] text-muted">{s.sub}</span>
             </div>
@@ -49,7 +49,7 @@ export default function ExpensesPage() {
         ))}
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_330px]">
         <ExpenseReport />
         <div className="space-y-5">
           <ReceiptDrop />

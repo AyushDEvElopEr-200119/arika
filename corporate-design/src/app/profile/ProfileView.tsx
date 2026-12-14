@@ -240,7 +240,7 @@ export function ProfileView() {
                     <Plane className="size-4 text-muted" />
                     <div className="min-w-0 flex-1 leading-tight">
                       <div className="text-[13.5px] font-semibold">{d.label}</div>
-                      <div className="truncate text-[11.5px] text-muted">{d.sub}</div>
+                      <div className="text-[11.5px] leading-snug text-muted">{d.sub}</div>
                     </div>
                     <Pill tone={d.tone}>{d.status}</Pill>
                   </li>

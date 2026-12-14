@@ -86,7 +86,7 @@ export default function FinancePage() {
         <StatCard icon={TrendingUp} tone="green" value="11.8%" delta="0.6%" label="Gross margin" sparkTone="green" points={[6, 9, 7, 5, 8, 10, 8, 12, 10, 13, 15]} />
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_400px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_340px]">
         <Card>
           <CardHeader
             icon={ChartColumn}
@@ -97,7 +97,7 @@ export default function FinancePage() {
                   <span className="size-2 rounded-sm bg-brand" /> Revenue
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-sm bg-[#fbd5d7]" /> Supplier cost
+                  <span className="size-2 rounded-sm bg-[#c9d6ff]" /> Supplier cost
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="size-2 rounded-sm bg-ok" /> Margin %
@@ -105,17 +105,17 @@ export default function FinancePage() {
               </div>
             }
           />
-          <div className="flex h-[210px] items-end justify-around gap-2 pt-6">
+          <div className="flex h-[210px] items-end justify-around gap-1 sm:gap-2 pt-6">
             {months.map((b) => (
               <div key={b.m} className="flex flex-col items-center gap-2">
-                <div className="flex items-end gap-1.5">
+                <div className="flex items-end gap-0.5 sm:gap-1.5">
                   <div className="flex flex-col items-center">
                     <span data-fade className="mb-1.5 text-[11.5px] font-bold text-ok">
                       {b.margin}
                     </span>
-                    <span data-grow-y className="block w-5 rounded-t-md bg-brand" style={{ height: b.revenue }} />
+                    <span data-grow-y className="block w-3 rounded-t-md bg-brand sm:w-5" style={{ height: b.revenue }} />
                   </div>
-                  <span data-grow-y className="block w-5 rounded-t-md bg-[#fbd5d7]" style={{ height: b.cost }} />
+                  <span data-grow-y className="block w-3 rounded-t-md bg-[#c9d6ff] sm:w-5" style={{ height: b.cost }} />
                 </div>
                 <span className="text-[11.5px] text-faint">{b.m}</span>
               </div>
@@ -149,15 +149,15 @@ export default function FinancePage() {
         </Card>
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_400px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_340px]">
         <Card className="min-w-0">
           <CardHeader icon={Layers} title="Supplier reconciliation · Nov 2026" action={<LinkAction>Open</LinkAction>} />
           <div className="overflow-x-auto rounded-xl border border-line">
-            <table className="w-full min-w-[640px]">
+            <table className="w-full min-w-[560px]">
               <thead className="bg-subtle">
                 <tr>
                   <th className={th}>Supplier</th>
-                  <th className={cn(th, "text-right")}>Bookings</th>
+                  <th className={cn(th, "hidden text-right xl:table-cell")}>Bookings</th>
                   <th className={cn(th, "text-right")}>Our books</th>
                   <th className={cn(th, "text-right")}>Statement</th>
                   <th className={cn(th, "text-right")}>Diff</th>
@@ -168,7 +168,7 @@ export default function FinancePage() {
                 {recon.map((r) => (
                   <tr key={r.supplier} className="border-t border-line transition-colors hover:bg-subtle">
                     <td className={cn(td, "font-semibold")}>{r.supplier}</td>
-                    <td className={cn(td, "text-right tabular")}>{r.bookings}</td>
+                    <td className={cn(td, "hidden text-right tabular xl:table-cell")}>{r.bookings}</td>
                     <td className={cn(td, "text-right tabular")}>{r.books}</td>
                     <td className={cn(td, "text-right tabular")}>{r.statement}</td>
                     <td

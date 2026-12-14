@@ -120,7 +120,7 @@ export function RequestsDesk() {
     })[state];
 
   return (
-    <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
+    <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_330px]">
       <Card className="min-w-0 p-4">
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <Segmented

@@ -165,7 +165,7 @@ export function MyTrips() {
                 <div className="min-w-0 leading-tight">
                   <div className="text-[11px] font-bold tracking-[0.08em] text-brand uppercase">{t.inDays}</div>
                   <Pill tone={t.statusTone} className="mt-1.5">{t.status}</Pill>
-                  <div className="mt-1.5 truncate text-[15.5px] font-semibold">{t.title}</div>
+                  <div className="mt-1.5 text-[15.5px] leading-snug font-semibold">{t.title}</div>
                   <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted">
                     <CalendarDays className="size-3.5" /> {t.dates}
                   </div>
@@ -233,12 +233,12 @@ export function MyTrips() {
           data-reveal
           className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface xl:sticky xl:top-[84px] xl:self-start"
         >
-          <div className="relative h-[150px] overflow-hidden">
+          <div className="relative min-h-[150px] overflow-hidden">
             <div data-hero className="absolute inset-0">
               <CityArt city={trip.city} className="size-full" />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-[#16132f]/85 via-[#16132f]/35 to-transparent" />
-            <div className="absolute inset-x-6 bottom-4 text-white">
+            <div className="relative px-6 pb-4 pt-14 text-white">
               <div className="text-[11px] font-semibold tracking-[0.1em] text-white/75 uppercase">
                 Trip · {trip.id} · Amend-ready
               </div>
@@ -269,7 +269,7 @@ export function MyTrips() {
             <span className="flex items-center gap-1.5 text-[12.5px] text-muted">
               <Info className="size-4" /> Changes create a linked Amendment ID
             </span>
-            <div className="ml-auto flex gap-3">
+            <div className="ml-auto flex flex-wrap gap-3">
               <Button variant="outline" icon={Download}>Download e-ticket</Button>
               <Button>
                 Request change <ArrowRight className="size-4" />

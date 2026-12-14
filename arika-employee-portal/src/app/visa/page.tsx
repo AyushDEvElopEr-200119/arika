@@ -96,7 +96,7 @@ export default function VisaPage() {
                 <Flag country={v.country} />
                 <div className="min-w-0 flex-1 leading-tight">
                   <div className="text-[14px] font-semibold">{v.title}</div>
-                  <div className="truncate text-[12px] text-muted">{v.sub}</div>
+                  <div className="text-[12px] leading-snug text-muted">{v.sub}</div>
                 </div>
                 <Pill tone={v.tone}>{v.status}</Pill>
               </li>
@@ -105,14 +105,15 @@ export default function VisaPage() {
         </Card>
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_330px]">
         <Card className="min-w-0">
           <CardHeader
             icon={Activity}
             title="Singapore business visa · VISA-7731"
             action={<Pill tone="red">Step 3 of 5</Pill>}
           />
-          <ol className="grid grid-cols-5 gap-2">
+          <div className="no-scrollbar -mx-1 overflow-x-auto px-1">
+          <ol className="grid min-w-[560px] grid-cols-5 gap-2">
             {steps.map((s, i) => (
               <li key={s.title} className="relative">
                 {i < steps.length - 1 && (
@@ -127,7 +128,7 @@ export default function VisaPage() {
                   className={cn(
                     "relative z-10 grid size-7 place-items-center rounded-full",
                     s.state === "done" && "bg-ok text-white",
-                    s.state === "now" && "bg-brand text-white shadow-[0_0_0_5px_rgba(227,38,46,0.15)]",
+                    s.state === "now" && "bg-brand text-white shadow-[0_0_0_5px_rgba(36,66,184,0.15)]",
                     s.state === "todo" && "bg-track text-muted",
                   )}
                 >
@@ -144,6 +145,7 @@ export default function VisaPage() {
               </li>
             ))}
           </ol>
+          </div>
 
           <div className="mt-5 rounded-xl bg-subtle p-4">
             <div className="text-[14px] font-semibold">Document checklist</div>

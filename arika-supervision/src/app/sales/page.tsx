@@ -138,8 +138,8 @@ export default function SalesPage() {
         </span>
       </div>
 
-      <div className="-mx-4 mt-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" data-lenis-prevent-wheel>
-        <div className="grid min-w-[1060px] grid-cols-5 gap-3.5">
+      <div className="mt-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 wide:grid-cols-5">
           {columns.map((col) => (
             <div key={col.stage} data-reveal className="flex flex-col rounded-2xl bg-sunken p-3">
               <div className="flex items-center gap-2 px-1 pb-2.5">

@@ -174,7 +174,7 @@ export function ApprovalsDesk() {
   const decide = (d: Decision) => setDecisions((prev) => ({ ...prev, [req.id]: d }));
 
   return (
-    <section className="grid grid-cols-1 gap-5 lg:grid-cols-[440px_1fr]">
+    <section className="grid grid-cols-1 gap-5 wide:grid-cols-[400px_1fr]">
       <ul className="space-y-3">
         {requests.map((r, i) => {
           const on = i === selected;
@@ -196,7 +196,7 @@ export function ApprovalsDesk() {
                 <IconTile icon={r.icon} tone={r.tone} />
                 <div className="min-w-0 flex-1">
                   <div className="text-[14.5px] font-semibold">{r.title}</div>
-                  <div className="truncate text-[12px] text-muted">{r.sub}</div>
+                  <div className="text-[12px] leading-snug text-muted">{r.sub}</div>
                 </div>
                 <div className="flex flex-col items-end gap-1.5">
                   <span className="text-[15px] font-bold tabular">{r.amount}</span>
@@ -228,7 +228,7 @@ export function ApprovalsDesk() {
             </div>
           </div>
 
-          <div data-detail className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div data-detail className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 wide:grid-cols-2 min-[1500px]:grid-cols-4">
             {req.stats.map((s, i) => (
               <div key={s.label} className={i === 1 ? "hero-blue rounded-2xl px-4 py-3.5" : "glass rounded-2xl border border-line px-4 py-3.5"}>
                 <div className={i === 1 ? "text-[11.5px] font-medium tracking-[0.1em] text-white/80 uppercase" : "text-[11.5px] font-medium tracking-[0.1em] text-heading uppercase"}>{s.label}</div>

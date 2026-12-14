@@ -184,7 +184,7 @@ export function ApprovalDesk() {
                       <Avatar initials={q.initials} tone={q.tone} className="size-10 text-[12px]" />
                       <div className="min-w-0 flex-1 leading-tight">
                         <div className="text-[15px] font-semibold">{q.name}</div>
-                        <div className="truncate text-[12px] text-muted">
+                        <div className="text-[12px] leading-snug text-muted">
                           {q.dept} · {q.id}
                         </div>
                       </div>

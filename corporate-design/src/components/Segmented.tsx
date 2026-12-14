@@ -42,7 +42,7 @@ export function Segmented({
     <div
       ref={wrap}
       role="tablist"
-      className={cn("relative inline-flex rounded-full bg-track p-1", className)}
+      className={cn("no-scrollbar relative inline-flex max-w-full overflow-x-auto rounded-full bg-track p-1", className)}
     >
       <span
         ref={pill}

@@ -121,18 +121,18 @@ export function HelpCentre() {
             key={c.title}
             href={c.href}
             data-reveal
-            className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgba(22,19,47,0.5)]"
+            className="group flex items-start gap-4 rounded-2xl border border-line bg-surface p-4 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgba(22,19,47,0.5)]"
           >
             <span className={cn("grid size-11 place-items-center rounded-xl", c.tone === "green" ? "bg-ok/10 text-ok" : c.tone === "red" ? "bg-brand/10 text-brand" : "bg-violet/10 text-violet")}>
               <c.icon className="size-5" />
             </span>
             <div className="min-w-0 flex-1 leading-tight">
               <div className="text-[14.5px] font-semibold">{c.title}</div>
-              <div className="truncate text-[12px] text-muted">{c.sub}</div>
+              <div className="mt-0.5 break-all text-[12px] text-muted">{c.sub}</div>
+              <span className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand">
+                {c.action} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
             </div>
-            <span className="flex items-center gap-1 text-[12.5px] font-semibold text-brand">
-              {c.action} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
           </a>
         ))}
       </section>
@@ -229,7 +229,7 @@ export function HelpCentre() {
                 <li key={t.id} className="flex items-center gap-3 rounded-xl bg-subtle px-3.5 py-2.5">
                   <div className="min-w-0 flex-1 leading-tight">
                     <div className="text-[11.5px] font-semibold text-muted">{t.id}</div>
-                    <div className="truncate text-[13px] font-medium">{t.subject}</div>
+                    <div className="text-[13px] leading-snug font-medium">{t.subject}</div>
                   </div>
                   <Pill tone={t.tone}>{t.status}</Pill>
                 </li>

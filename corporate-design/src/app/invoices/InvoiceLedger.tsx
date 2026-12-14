@@ -49,16 +49,16 @@ export function InvoiceLedger() {
     });
 
   return (
-    <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_330px]">
+    <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_300px]">
       <Card className="min-w-0 p-4">
         <Segmented value={tab} onChange={setTab} items={tabs.map((t) => ({ label: t.label, count: t.count }))} />
         <div className="mt-3 overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[700px]">
+          <table className="w-full min-w-[600px]">
             <thead className="bg-subtle">
               <tr>
                 <th className={cn(th, "pl-4")}>Invoice</th>
                 <th className={cn(th, "text-right")}>Bookings</th>
-                <th className={cn(th, "text-right")}>GST</th>
+                <th className={cn(th, "text-right hidden xl:table-cell")}>GST</th>
                 <th className={cn(th, "text-right")}>Amount</th>
                 <th className={th}>Due</th>
                 <th className={cn(th, "text-right")}>Status</th>
@@ -100,7 +100,7 @@ export function InvoiceLedger() {
                       </div>
                     </td>
                     <td className={cn(td, "text-right tabular")}>{i.bookings}</td>
-                    <td className={cn(td, "text-right tabular")}>{i.gst}</td>
+                    <td className={cn(td, "text-right tabular hidden xl:table-cell")}>{i.gst}</td>
                     <td className={cn(td, "text-right font-semibold tabular")}>{i.amount}</td>
                     <td className={cn(td, i.status === "Overdue" && !settled && "text-danger")}>{i.due}</td>
                     <td className={cn(td, "text-right")}>

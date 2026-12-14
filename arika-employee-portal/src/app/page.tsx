@@ -174,7 +174,7 @@ export default function HomePage() {
                 >
                   <div className="min-w-0">
                     <div className="text-[13.5px] font-semibold">{r.title}</div>
-                    <div className="truncate text-[11.5px] text-muted">{r.sub}</div>
+                    <div className="text-[11.5px] leading-snug text-muted">{r.sub}</div>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
                     <Pill tone={r.tone}>{r.status}</Pill>

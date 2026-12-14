@@ -57,7 +57,7 @@ export default function ControlTowerPage() {
         ))}
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_300px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_290px]">
         <WorkQueues />
 
         <div className="flex flex-col gap-5">

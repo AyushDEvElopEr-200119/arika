@@ -55,7 +55,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="size-5" />
             </button>
-            <label className="flex h-11 w-full max-w-[460px] items-center gap-3 rounded-full border border-line bg-surface px-4 shadow-[0_1px_2px_rgba(22,19,47,0.04)] focus-within:border-ink/25">
+            <label className="flex h-11 w-full min-w-0 max-w-[460px] items-center gap-3 rounded-full border border-line bg-surface px-4 shadow-[0_1px_2px_rgba(22,19,47,0.04)] focus-within:border-ink/25">
               <Search className="size-[18px] text-muted" />
               <input
                 ref={search}

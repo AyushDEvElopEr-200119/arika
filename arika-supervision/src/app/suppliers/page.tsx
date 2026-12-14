@@ -107,7 +107,7 @@ export default function SuppliersPage() {
         <StatCard icon={Truck} tone="violet" value="46" delta="3" label="Active suppliers" sparkTone="violet" points={[4, 6, 9, 7, 5, 8, 10, 9, 12, 11, 14]} />
       </section>
 
-      <section className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_340px]">
+      <section className="mt-6 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_320px]">
         <div className="min-w-0">
           <h2 data-reveal className="mb-3 text-[16px] font-semibold">
             Provider adapters{" "}
@@ -133,7 +133,7 @@ export default function SuppliersPage() {
                       <div className="text-[11.5px] text-muted">{a.kind}</div>
                     </div>
                   </div>
-                  <div className="mt-3.5 flex items-center gap-2 text-[12.5px]">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[12.5px]">
                     <Pill tone={statusTone[a.status]}>{a.status}</Pill>
                     <span className="ml-auto font-bold tabular">{a.uptime}</span>
                     <span className="text-faint">·</span>

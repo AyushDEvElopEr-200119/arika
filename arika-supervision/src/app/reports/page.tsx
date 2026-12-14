@@ -94,7 +94,7 @@ export default function ReportsPage() {
         ))}
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_380px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_340px]">
         <Card>
           <CardHeader icon={ChartColumn} title="Revenue & margin by product" />
           <ul className="space-y-4">
@@ -135,7 +135,7 @@ export default function ReportsPage() {
         </Card>
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[1fr_380px]">
+      <section className="mt-5 grid grid-cols-1 gap-5 wide:grid-cols-[1fr_340px]">
         <Card className="min-w-0">
           <CardHeader icon={Briefcase} title="Top corporates · YTD" action={<LinkAction>All 148</LinkAction>} />
           <div className="overflow-x-auto rounded-xl border border-line">
